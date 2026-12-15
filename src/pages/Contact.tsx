@@ -69,58 +69,60 @@ export default function Contact() {
       <div className="wrap">
         <Heading as="h1" eyebrow={c.eyebrow} title={c.title} intro={c.body} />
 
+        {/* On phones the left column dissolves (display: contents) so the form can sit right under the email card. */}
         <div className="grid gap-4 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="grid h-fit gap-4">
-            <div className="reveal tile p-6">
+          <div className="contents lg:grid lg:h-fit lg:min-w-0 lg:gap-4">
+            <div className="reveal tile order-1 min-w-0 p-5 sm:p-6 lg:order-none">
               <p className="flex items-center gap-2 text-sm text-muted">
                 <Mail className="size-4" /> {c.email}
               </p>
               <div className="mt-2 flex items-center justify-between gap-3">
-                <a href={`mailto:${email}`} className="min-w-0 truncate font-display text-lg font-bold hover:text-accent sm:text-xl" dir="ltr">
+                <a href={`mailto:${email}`} className="min-w-0 truncate font-display text-base font-bold hover:text-accent min-[400px]:text-lg sm:text-xl" dir="ltr">
                   {email}
                 </a>
                 <button
                   type="button"
                   onClick={copy}
-                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-line px-3 text-sm font-semibold transition hover:border-text"
+                  aria-label={copied ? c.copied : c.copy}
+                  className="inline-flex size-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-line text-sm font-semibold transition hover:border-text min-[400px]:w-auto min-[400px]:px-3"
                 >
                   {copied ? <Check className="size-4 text-emerald-500" /> : <Copy className="size-4" />}
-                  {copied ? c.copied : c.copy}
+                  <span className="hidden min-[400px]:inline">{copied ? c.copied : c.copy}</span>
                 </button>
               </div>
             </div>
 
-            <div className="reveal grid grid-cols-2 gap-4">
-              <div className="tile p-5">
+            <div className="reveal order-3 grid min-w-0 grid-cols-2 gap-3 sm:gap-4 lg:order-none">
+              <div className="tile min-w-0 p-4 sm:p-5">
                 <Sparkles className="size-5 text-accent" />
                 <p className="mt-4 text-xs text-muted">{c.availability}</p>
-                <p className="mt-0.5 font-semibold">{c.availabilityValue}</p>
+                <p className="mt-0.5 text-sm font-semibold sm:text-base">{c.availabilityValue}</p>
               </div>
-              <div className="tile p-5">
+              <div className="tile min-w-0 p-4 sm:p-5">
                 <Clock className="size-5 text-accent" />
                 <p className="mt-4 text-xs text-muted">{c.response}</p>
-                <p className="mt-0.5 font-semibold">{c.responseValue}</p>
+                <p className="mt-0.5 text-sm font-semibold sm:text-base">{c.responseValue}</p>
               </div>
             </div>
 
-            <div className="reveal flex gap-3">
+            <div className="reveal order-4 grid min-w-0 grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:order-none">
               {socials.map((s) => (
                 <a
                   key={s.name}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tile flex flex-1 items-center justify-between gap-2 p-5 font-semibold transition hover:border-accent"
+                  className="tile flex min-w-0 items-center justify-between gap-2 p-4 font-semibold transition hover:border-accent sm:p-5"
                 >
-                  <span className="inline-flex items-center gap-2">
-                    <SocialIcon name={s.name} className="size-5" /> {s.name}
+                  <span className="inline-flex min-w-0 items-center gap-2">
+                    <SocialIcon name={s.name} className="size-5 shrink-0" /> <span className="truncate">{s.name}</span>
                   </span>
-                  <ArrowUpRight className="size-4 text-muted rtl:-scale-x-100" />
+                  <ArrowUpRight className="size-4 shrink-0 text-muted rtl:-scale-x-100" />
                 </a>
               ))}
             </div>
 
-            <div className="reveal rounded-[1.75rem] bg-accent p-6 text-white">
+            <div className="reveal order-5 min-w-0 rounded-[1.75rem] bg-accent p-5 text-white sm:p-6 lg:order-none">
               <h2 className="font-display text-xl font-bold">{c.stepsTitle}</h2>
               <ol className="mt-4 grid gap-3">
                 {c.steps.map((s, i) => (
@@ -133,17 +135,17 @@ export default function Contact() {
             </div>
           </div>
 
-          <form onSubmit={submit} noValidate className="reveal tile grid h-fit gap-5 p-6 sm:p-8">
+          <form onSubmit={submit} noValidate className="reveal tile order-2 grid h-fit min-w-0 gap-5 p-5 sm:p-8 lg:order-none">
             <fieldset>
               <legend className="mb-3 text-sm font-semibold">{c.type}</legend>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                 {c.types.map((label, i) => (
                   <button
                     key={i}
                     type="button"
                     aria-pressed={type === i}
                     onClick={() => setType(i)}
-                    className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
+                    className={`rounded-full border px-3 py-2.5 text-sm font-medium transition sm:px-4 sm:py-2 ${
                       type === i ? "border-transparent bg-text text-bg" : "border-line hover:border-text"
                     }`}
                   >
@@ -185,7 +187,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-pop px-7 font-semibold text-on-pop transition hover:brightness-95 disabled:opacity-60"
+              className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-pop sm:w-auto sm:justify-self-start px-7 font-semibold text-on-pop transition hover:brightness-95 disabled:opacity-60"
             >
               {loading ? c.sending : c.send}
               <ArrowUpRight className="size-4 rtl:-scale-x-100" />
