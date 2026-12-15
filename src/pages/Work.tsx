@@ -22,17 +22,31 @@ export default function Work() {
           <article className="reveal overflow-hidden rounded-[2rem] border border-line">
             <div className="bg-accent p-5 sm:p-12">
               {meta.shots?.length ? (
-                <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2">
-                  {meta.shots.map((src, i) => (
-                    <img
-                      key={src}
-                      src={src}
-                      alt={`${sf.name} screenshot ${i + 1}`}
-                      loading="lazy"
-                      className="w-[88%] shrink-0 snap-center rounded-2xl border border-white/20 shadow-2xl sm:w-[75%]"
-                    />
-                  ))}
-                </div>
+                <figure>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {meta.shots.map((src, i) => (
+                      <a
+                        key={src}
+                        href={src}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`group/shot block ${i === 0 ? "sm:col-span-2" : ""}`}
+                      >
+                        <img
+                          src={src}
+                          alt={`${sf.name}: ${sf.shots[i] ?? ""}`}
+                          width={1440}
+                          height={900}
+                          loading={i === 0 ? "eager" : "lazy"}
+                          decoding="async"
+                          className="h-auto w-full rounded-2xl border border-white/20 shadow-2xl transition duration-300 group-hover/shot:-translate-y-1"
+                        />
+                        <span className="mt-2 block text-sm font-medium text-white/85">{sf.shots[i]}</span>
+                      </a>
+                    ))}
+                  </div>
+                  <figcaption className="mt-4 text-xs text-white/60">{sf.shotsNote}</figcaption>
+                </figure>
               ) : (
                 <div className="mx-auto max-w-3xl">
                   <FleetMock />

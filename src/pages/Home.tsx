@@ -3,6 +3,7 @@ import { useI18n } from "../i18n/I18n";
 import { delay } from "../lib";
 import CodeCard from "../components/CodeCard";
 import FleetMock from "../components/FleetMock";
+import { projectMeta } from "../data/links";
 import Heading from "../components/Heading";
 import CtaBand from "../components/CtaBand";
 import CvButton from "../components/CvButton";
@@ -117,7 +118,19 @@ export default function Home() {
             </div>
             <div className="p-5 pt-0 sm:p-10 lg:ps-0">
               <div className="transition duration-500 group-hover:-rotate-1 group-hover:scale-[1.02]">
-                <FleetMock />
+                {projectMeta.suitefleet.shots?.[0] ? (
+                  <img
+                    src={projectMeta.suitefleet.shots[0]}
+                    alt={t.work.suitefleet.shots[0]}
+                    width={1440}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-auto w-full rounded-2xl border border-white/20 shadow-2xl"
+                  />
+                ) : (
+                  <FleetMock />
+                )}
               </div>
             </div>
           </a>

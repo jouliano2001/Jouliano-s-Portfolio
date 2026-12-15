@@ -10,8 +10,8 @@ export const socials = [
 export const projectMeta: Record<string, { url?: string; stack: string[]; shots?: string[] }> = {
   suitefleet: {
     url: "https://www.suitefleet.com/",
-    // Drop screenshots in public/work/ and list them here (e.g. "/work/suitefleet-1.webp") to replace the illustration.
-    shots: [],
+    // Screens from SuiteFleet's public interactive demo (docs.suitefleet.com/interactive-demo). Order matches t.work.suitefleet.shots.
+    shots: ["/work/suitefleet-1.webp", "/work/suitefleet-2.webp", "/work/suitefleet-3.webp"],
     stack: ["React 19", "TypeScript", "TanStack", "Zustand", "AG Grid", "MapLibre", "Tailwind", "shadcn/ui", "Vitest", "Playwright"],
   },
   next: { stack: ["React", "TypeScript", "Tailwind CSS"] },

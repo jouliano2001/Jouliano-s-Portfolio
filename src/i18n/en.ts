@@ -64,6 +64,8 @@ export const en = {
     suitefleet: {
       kind: "Multi-tenant logistics SaaS · Azdan",
       name: "SuiteFleet",
+      shots: ["Live operations dashboard", "Dispatch map (Workbench)", "No-code reports"],
+      shotsNote: "Screens from the public SuiteFleet demo",
       summary:
         "SuiteFleet is a last-mile delivery platform used by couriers, logistics providers and retailers. The new version was rebuilt from the ground up with a new UI, a modern stack and a fresh codebase.",
       meta: [
