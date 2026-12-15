@@ -1,139 +1,59 @@
-import './App.css';
-import AboutMe from './components/AboutMe';
-import Education from './components/Education';
-import Experience from './components/Experience';
-import Footer from './components/Footer';
-import Header from './components/Header';
-import Projects from './components/Projects';
-import ContactUs from './components/ContactUs';
-import Skills from './components/Skills';
+import { useEffect, useRef } from "react";
+import { I18nProvider, useI18n } from "./i18n/I18n";
+import { PrefsProvider, usePrefs } from "./components/prefs";
+import { useReveal } from "./components/useReveal";
+import { TabBar, TopBar } from "./components/Navbar";
+import Footer from "./components/Footer";
+import Home from "./pages/Home";
+import Work from "./pages/Work";
+import Services from "./pages/Services";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 
-import {
-  Navbar,
-  NavBody,
-  NavItems,
-  NavbarLogo,
-  NavbarButton,
-  MobileNav,
-  MobileNavHeader,
-  MobileNavMenu,
-  MobileNavToggle,
-} from '../src/components/UI/resizable-navbar';
+const views = { home: Home, work: Work, services: Services, about: About, contact: Contact };
 
-import { useState } from 'react';
+function Shell() {
+  const { t, lang } = useI18n();
+  const { page } = usePrefs();
+  const main = useRef<HTMLElement>(null);
+  const first = useRef(true);
+  useReveal(`${page}-${lang}`);
 
-function scrollToTarget(id: string) {
-  const target = document.getElementById(id);
-  if (!target) return;
+  useEffect(() => {
+    document.title = page === "home" ? t.meta.siteTitle : `${t.nav[page]} · Jouliano Adel`;
+    // Move focus to the new page for keyboard and screen reader users (not on first load).
+    if (first.current) first.current = false;
+    else main.current?.focus({ preventScroll: true });
+  }, [page, t]);
 
-  const startY = window.scrollY;
-  const endY = target.getBoundingClientRect().top + startY;
-  const distance = endY - startY;
-  const duration = 2200; // total scroll time in ms
-  let startTime: number | null = null;
-
-  function easeInOutQuad(t: number) {
-    return t < 0.5
-      ? 2 * t * t // slow start
-      : -1 + (4 - 2 * t) * t; // fast middle, slow end
-  }
-
-  function animateScroll(currentTime: number) {
-    if (!startTime) startTime = currentTime;
-    const elapsed = currentTime - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    const ease = easeInOutQuad(progress);
-
-    window.scrollTo(0, startY + distance * ease);
-
-    if (elapsed < duration) {
-      requestAnimationFrame(animateScroll);
-    }
-  }
-
-  requestAnimationFrame(animateScroll);
-}
-
-function App() {
-  const navLinks = [
-    { name: 'Home', link: '#home' },
-    { name: 'About', link: '#about' },
-    { name: 'Skills', link: '#skills' },
-    { name: 'Projects', link: '#projects' },
-    { name: 'Experience', link: '#experience' },
-    { name: 'Education', link: '#education' },
-  ];
-
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
+  const View = views[page];
   return (
     <>
-      <Navbar>
-        <NavBody>
-          <NavbarLogo />
-          <NavItems
-              items={navLinks}
-              onItemClick={(item) => {
-                const id = item.link.replace('#', '');
-                scrollToTarget(id);
-              }}
-            />
-          <div className="hidden lg:flex">
-            <NavbarButton href="#contact">Let’s Talk</NavbarButton>
-          </div>
-        </NavBody>
-
-        <MobileNav>
-          <MobileNavHeader>
-            <NavbarLogo />
-            <MobileNavToggle
-              isOpen={isMenuOpen}
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            />
-          </MobileNavHeader>
-          <MobileNavMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)}>
-            {navLinks.map((item, idx) => (
-              <a
-                key={idx}
-                href={item.link}
-                className="text-sm font-medium text-neutral-700 dark:text-neutral-200"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {item.name}
-              </a>
-            ))}
-            <NavbarButton href="#contact" className="mt-4">
-              Let’s Talk
-            </NavbarButton>
-          </MobileNavMenu>
-        </MobileNav>
-      </Navbar>
-
-      <section id="home">
-        <Header />
-      </section>
-      <section id="about">
-        <AboutMe />
-      </section>
-      <section id="skills">
-        <Skills />
-      </section>
-      <section id="projects">
-        <Projects />
-      </section>
-      <section id="experience">
-        <Experience />
-      </section>
-      <section id="education">
-        <Education />
-      </section>
-      <section id="contact">
-        <ContactUs />
-      </section>
-
+      <button
+        type="button"
+        onClick={() => main.current?.focus()}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[60] focus:rounded-lg focus:bg-pop focus:px-4 focus:py-2 focus:text-on-pop"
+      >
+        {t.nav.skip}
+      </button>
+      <TopBar />
+      <main ref={main} tabIndex={-1} className="outline-none">
+        <div key={page} className="page-in">
+          <View />
+        </div>
+      </main>
       <Footer />
+      <TabBar />
     </>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <I18nProvider>
+      <PrefsProvider>
+        <Shell />
+      </PrefsProvider>
+    </I18nProvider>
+  );
+}

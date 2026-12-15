@@ -1,13 +1,73 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/assets/JA..3-01-removebg-preview.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jouliano Adel's Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Jouliano Adel — Front-End Engineer (React &amp; TypeScript)</title>
+    <meta name="claude:search" content="A front-end developer portfolio in English and Arabic with separate Home, Work, Services and pricing, About and Contact pages, an app-style tab bar on phones, a downloadable CV, and light, dark and system themes. Bold and minimal with a violet accent and a lime highlight." />
+    <meta name="description" content="Jouliano Adel is a front-end engineer in Egypt building fast, polished React and TypeScript web apps, dashboards and bilingual Arabic/English (RTL) sites. Available for freelance work." />
+    <meta name="author" content="Jouliano Adel" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://jouliano-s-portfolio.vercel.app/" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <script>
+      try {
+        var p = localStorage.getItem("theme") || "system";
+        var d = p === "dark" || (p === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.mode = d ? "dark" : "light";
+        var l = localStorage.getItem("lang");
+        if (l === "ar") { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; }
+      } catch (e) {}
+    </script>
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jouliano Adel" />
+    <meta property="og:url" content="https://jouliano-s-portfolio.vercel.app/" />
+    <meta property="og:title" content="Jouliano Adel — Front-End Engineer" />
+    <meta property="og:description" content="Fast, polished React & TypeScript web apps, dashboards and bilingual Arabic/English sites. Available for freelance work." />
+    <meta property="og:image" content="https://jouliano-s-portfolio.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jouliano Adel, Front-End Engineer, React and TypeScript" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_EG" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jouliano Adel — Front-End Engineer" />
+    <meta name="twitter:description" content="Fast, polished React & TypeScript web apps, dashboards and bilingual Arabic/English sites." />
+    <meta name="twitter:image" content="https://jouliano-s-portfolio.vercel.app/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jouliano Adel",
+        "alternateName": "جوليانو عادل",
+        "jobTitle": "Front-End Engineer",
+        "url": "https://jouliano-s-portfolio.vercel.app/",
+        "image": "https://jouliano-s-portfolio.vercel.app/og.png",
+        "address": { "@type": "PostalAddress", "addressLocality": "Giza", "addressCountry": "EG" },
+        "worksFor": { "@type": "Organization", "name": "Azdan", "url": "https://www.azdan.com/" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Cairo University" },
+        "knowsLanguage": ["en", "ar"],
+        "knowsAbout": ["React", "TypeScript", "JavaScript", "Tailwind CSS", "TanStack Query", "Internationalization", "RTL", "Web accessibility", "Front-end architecture"],
+        "sameAs": ["https://github.com/jouliano2001", "https://www.linkedin.com/in/joulianoadel2001/"]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Jouliano Adel — Front-End Engineer</h1>
+      <p>I build fast, polished React and TypeScript web apps, dashboards and bilingual Arabic/English sites. Currently building SuiteFleet at Azdan.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
